@@ -24,8 +24,8 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 | 2 | [A Deeper Look into Transformers](02.A_Deeper_Look_into_Transformers.ipynb) | Embedding, positional encoding, scaled dot-product attention, masking, FFN, residual + LayerNorm, transformer encoder–decoder dari nol | ✅ |
 | 3 | [Model Families and Architecture Variants](03.Model_Families_and_Architecture_Variants.ipynb) | Encoder-only vs decoder-only vs encoder–decoder, mini-GPT & mini-BERT, embedding kalimat, dasar RAG, Mixture of Experts | ✅ |
 | 4 | [Text Generation Strategies and Prompting Techniques](04.Text_Generation_Strategies_and_Prompting_Techniques.ipynb) | Greedy, beam search, temperature, top-k, top-p, zero/few-shot, Chain-of-Thought, self-consistency, Tree-of-Thought | ✅ |
-| 5 | Preference Alignment and RAG | RLHF, DPO, ORPO, GRPO, arsitektur RAG | ⏳ |
-| 6 | Multimodal Models | Embedding gambar, video, dan audio, multimodal RAG | ⏳ |
+| 5 | [Preference Alignment and RAG](05.Preference_Alignment_and_Retrieval_Augmented_Generation.ipynb) | Reward model, GRPO (RLHF), DPO, ORPO, reward hacking, BM25, hybrid search (RRF), evaluasi retrieval | ✅ |
+| 6 | [Multimodal Models](06.Multimodal_Models.ipynb) | Vision Transformer, CLIP (contrastive), pencarian gambar dengan teks, video ruang–waktu, log-mel spectrogram & audio transformer | ✅ |
 | 7 | Efficient and Specialized Small Language Models | SLM, klasifikasi teks, fine-tuning Gemma 3 | ⏳ |
 | 8 | Training and Evaluating LLMs | Hyperparameter tuning, experiment tracking, LoRA, QLoRA | ⏳ |
 | 9 | Optimizing and Scaling LLMs | Pruning, distillation, sharding, quantization, FlashAttention, RoPE | ⏳ |
@@ -47,11 +47,11 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 **Bab 4 — Text Generation Strategies and Prompting Techniques.** Cara model memilih token berikutnya dan cara mengarahkan model lewat prompt. Greedy, beam search, temperature, top-k, dan top-p ditulis dari nol lalu diukur trade-off kualitas vs keragamannya. Teknik prompting (zero-shot, few-shot, Chain-of-Thought, self-consistency) dicoba pada LLM kecil di Colab, dan Tree-of-Thought disimulasikan sebagai pencarian pohon pada permainan 24.
 
-**Bab 5 — Preference Alignment and RAG.** Cara menyelaraskan output model dengan preferensi manusia (RLHF, DPO, dan turunannya) serta Retrieval-Augmented Generation untuk menambahkan pengetahuan eksternal ke model.
+**Bab 5 — Preference Alignment and RAG.** Cara menyelaraskan output model dengan preferensi manusia dan cara memberi model pengetahuan dari luar. Di notebook ini aku melatih reward model Bradley–Terry dari data preferensi yang berisik, lalu membandingkan tiga metode alignment yang ditulis dari nol (GRPO, DPO, ORPO), termasuk contoh reward hacking saat penalti KL dilepas. Bagian RAG membahas chunking, BM25, hybrid search dengan Reciprocal Rank Fusion, dan evaluasi retrieval dengan recall@k dan MRR.
 
 ### Part 3 — Model khusus dan produksi
 
-**Bab 6 — Multimodal Models.** Transformer untuk gambar, video, dan audio, serta RAG yang menggabungkan beberapa modalitas.
+**Bab 6 — Multimodal Models.** Transformer untuk gambar, video, dan audio. Notebook ini membangun Vision Transformer dari nol, model mini bergaya CLIP yang menyatukan gambar dan teks (termasuk uji zero-shot pada kombinasi yang belum pernah dilihat), pencarian gambar dengan teks sebagai dasar RAG multimodal, model video dengan attention di dimensi waktu, dan audio transformer di atas log-mel spectrogram yang dihitung dari nol.
 
 **Bab 7 — Efficient and Specialized Small Language Models.** Pemakaian model bahasa kecil yang efisien untuk tugas spesifik, termasuk fine-tuning.
 
@@ -65,7 +65,7 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 ## Cara Menjalankan
 
-**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook Bab 1–4 cukup dijalankan di CPU. Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
+**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook Bab 1–6 cukup dijalankan di CPU. Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
 
 **Lokal:**
 
@@ -86,6 +86,8 @@ Transformers-in-Action/
 ├── 02.A_Deeper_Look_into_Transformers.ipynb
 ├── 03.Model_Families_and_Architecture_Variants.ipynb
 ├── 04.Text_Generation_Strategies_and_Prompting_Techniques.ipynb
+├── 05.Preference_Alignment_and_Retrieval_Augmented_Generation.ipynb
+├── 06.Multimodal_Models.ipynb
 ├── ...                      (bab berikutnya)
 ├── requirements.txt
 └── README.md

@@ -7,3 +7,5 @@ sacremoses
 jupyter
 sentence-transformers
 accelerate
+pillow
+requests
