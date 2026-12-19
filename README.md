@@ -26,8 +26,8 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 | 4 | [Text Generation Strategies and Prompting Techniques](04.Text_Generation_Strategies_and_Prompting_Techniques.ipynb) | Greedy, beam search, temperature, top-k, top-p, zero/few-shot, Chain-of-Thought, self-consistency, Tree-of-Thought | ✅ |
 | 5 | [Preference Alignment and RAG](05.Preference_Alignment_and_Retrieval_Augmented_Generation.ipynb) | Reward model, GRPO (RLHF), DPO, ORPO, reward hacking, BM25, hybrid search (RRF), evaluasi retrieval | ✅ |
 | 6 | [Multimodal Models](06.Multimodal_Models.ipynb) | Vision Transformer, CLIP (contrastive), pencarian gambar dengan teks, video ruang–waktu, log-mel spectrogram & audio transformer | ✅ |
-| 7 | Efficient and Specialized Small Language Models | SLM, klasifikasi teks, fine-tuning Gemma 3 | ⏳ |
-| 8 | Training and Evaluating LLMs | Hyperparameter tuning, experiment tracking, LoRA, QLoRA | ⏳ |
+| 7 | [Efficient and Specialized Small Language Models](07.Efficient_and_Specialized_Small_Language_Models.ipynb) | Memori & latensi model, klasifikasi sentimen (negasi & "tapi"), bag-of-words vs transformer, transfer learning, zero/few-shot SLM | ✅ |
+| 8 | [Training and Evaluating LLMs](08.Training_and_Evaluating_Large_Language_Models.ipynb) | Warmup + cosine, gradient accumulation, random search & experiment tracking, perplexity & overfitting, LoRA dan QLoRA dari nol, PEFT | ✅ |
 | 9 | Optimizing and Scaling LLMs | Pruning, distillation, sharding, quantization, FlashAttention, RoPE | ⏳ |
 | 10 | Ethical and Responsible LLMs | Bias, interpretability (Captum, LIME), safeguarding dari jailbreak | ⏳ |
 
@@ -53,9 +53,9 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 **Bab 6 — Multimodal Models.** Transformer untuk gambar, video, dan audio. Notebook ini membangun Vision Transformer dari nol, model mini bergaya CLIP yang menyatukan gambar dan teks (termasuk uji zero-shot pada kombinasi yang belum pernah dilihat), pencarian gambar dengan teks sebagai dasar RAG multimodal, model video dengan attention di dimensi waktu, dan audio transformer di atas log-mel spectrogram yang dihitung dari nol.
 
-**Bab 7 — Efficient and Specialized Small Language Models.** Pemakaian model bahasa kecil yang efisien untuk tugas spesifik, termasuk fine-tuning.
+**Bab 7 — Efficient and Specialized Small Language Models.** Kapan model kecil lebih masuk akal daripada LLM besar. Notebook ini menghitung kebutuhan memori model sungguhan, membandingkan bag-of-words dengan transformer kecil pada sentimen ulasan warung yang mengandung negasi dan kata "tapi", lalu menguji transfer learning (pretraining MLM lalu fine-tuning dengan sedikit label), termasuk kasus saat pretraining gagal membantu karena tidak bisa membedakan antonim.
 
-**Bab 8 — Training and Evaluating LLMs.** Proses training dan evaluasi LLM, termasuk fine-tuning hemat parameter seperti LoRA dan QLoRA.
+**Bab 8 — Training and Evaluating LLMs.** Sisi teknik melatih LLM: learning rate schedule, gradient accumulation, random search dengan pencatatan eksperimen, perplexity dan overfitting. LoRA dan QLoRA (kuantisasi 4-bit per blok) ditulis dari nol dan dibandingkan dengan full fine-tuning dari sisi adaptasi, jumlah parameter, dan forgetting, lalu dicoba dengan library `peft` pada Qwen2.5-0.5B di Colab.
 
 **Bab 9 — Optimizing and Scaling LLMs.** Teknik membuat model lebih kecil dan cepat (pruning, distillation, quantization) serta teknik scaling seperti sharding dan perpanjangan konteks.
 
@@ -65,7 +65,7 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 ## Cara Menjalankan
 
-**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook Bab 1–6 cukup dijalankan di CPU. Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
+**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook Bab 1–8 cukup dijalankan di CPU (sel `peft` di Bab 8 otomatis memakai QLoRA 4-bit kalau ada GPU). Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
 
 **Lokal:**
 
@@ -88,6 +88,8 @@ Transformers-in-Action/
 ├── 04.Text_Generation_Strategies_and_Prompting_Techniques.ipynb
 ├── 05.Preference_Alignment_and_Retrieval_Augmented_Generation.ipynb
 ├── 06.Multimodal_Models.ipynb
+├── 07.Efficient_and_Specialized_Small_Language_Models.ipynb
+├── 08.Training_and_Evaluating_Large_Language_Models.ipynb
 ├── ...                      (bab berikutnya)
 ├── requirements.txt
 └── README.md
