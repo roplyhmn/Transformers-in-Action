@@ -22,8 +22,8 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 |----|----------|-------------|--------|
 | 1 | [The Need for Transformers](01.The_Need_for_Transformers.ipynb) | Keterbatasan RNN, attention, multihead attention, Hugging Face pipeline, kapan memakai transformer | ✅ |
 | 2 | [A Deeper Look into Transformers](02.A_Deeper_Look_into_Transformers.ipynb) | Embedding, positional encoding, scaled dot-product attention, masking, FFN, residual + LayerNorm, transformer encoder–decoder dari nol | ✅ |
-| 3 | Model Families and Architecture Variants | Decoder-only, encoder-only, embedding, dasar RAG, Mixture of Experts | ⏳ |
-| 4 | Text Generation Strategies and Prompting Techniques | Greedy, beam search, top-k, top-p, temperature, zero/few-shot, Chain-of-Thought, Tree-of-Thought | ⏳ |
+| 3 | [Model Families and Architecture Variants](03.Model_Families_and_Architecture_Variants.ipynb) | Encoder-only vs decoder-only vs encoder–decoder, mini-GPT & mini-BERT, embedding kalimat, dasar RAG, Mixture of Experts | ✅ |
+| 4 | [Text Generation Strategies and Prompting Techniques](04.Text_Generation_Strategies_and_Prompting_Techniques.ipynb) | Greedy, beam search, temperature, top-k, top-p, zero/few-shot, Chain-of-Thought, self-consistency, Tree-of-Thought | ✅ |
 | 5 | Preference Alignment and RAG | RLHF, DPO, ORPO, GRPO, arsitektur RAG | ⏳ |
 | 6 | Multimodal Models | Embedding gambar, video, dan audio, multimodal RAG | ⏳ |
 | 7 | Efficient and Specialized Small Language Models | SLM, klasifikasi teks, fine-tuning Gemma 3 | ⏳ |
@@ -43,9 +43,9 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 ### Part 2 — Transformer generatif
 
-**Bab 3 — Model Families and Architecture Variants.** Bagaimana arsitektur encoder–decoder dipecah jadi keluarga model: decoder-only seperti GPT untuk generasi teks, encoder-only seperti BERT untuk pemahaman teks dan embedding, serta varian seperti Mixture of Experts.
+**Bab 3 — Model Families and Architecture Variants.** Bagaimana arsitektur encoder–decoder dipecah jadi keluarga model: encoder-only seperti BERT untuk memahami teks, decoder-only seperti GPT untuk generasi, dan encoder–decoder seperti T5. Di notebook ini aku melatih mini-GPT dan mini-BERT pada korpus mainan berbahasa Indonesia, membandingkan keduanya pada tugas isi-kata-kosong, membuat embedding kalimat untuk pencarian, membangun retriever TF-IDF sebagai dasar RAG, dan mengimplementasikan layer Mixture of Experts dengan load-balancing loss.
 
-**Bab 4 — Text Generation Strategies and Prompting Techniques.** Cara model memilih token berikutnya (greedy, beam search, top-k, nucleus sampling, temperature) dan teknik prompting untuk mengarahkan output model.
+**Bab 4 — Text Generation Strategies and Prompting Techniques.** Cara model memilih token berikutnya dan cara mengarahkan model lewat prompt. Greedy, beam search, temperature, top-k, dan top-p ditulis dari nol lalu diukur trade-off kualitas vs keragamannya. Teknik prompting (zero-shot, few-shot, Chain-of-Thought, self-consistency) dicoba pada LLM kecil di Colab, dan Tree-of-Thought disimulasikan sebagai pencarian pohon pada permainan 24.
 
 **Bab 5 — Preference Alignment and RAG.** Cara menyelaraskan output model dengan preferensi manusia (RLHF, DPO, dan turunannya) serta Retrieval-Augmented Generation untuk menambahkan pengetahuan eksternal ke model.
 
@@ -65,7 +65,7 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 ## Cara Menjalankan
 
-**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Notebook Bab 1 dan 2 cukup dijalankan di CPU.
+**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook Bab 1–4 cukup dijalankan di CPU. Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
 
 **Lokal:**
 
@@ -84,6 +84,8 @@ Bagian yang memakai model Hugging Face butuh koneksi internet untuk download mod
 Transformers-in-Action/
 ├── 01.The_Need_for_Transformers.ipynb
 ├── 02.A_Deeper_Look_into_Transformers.ipynb
+├── 03.Model_Families_and_Architecture_Variants.ipynb
+├── 04.Text_Generation_Strategies_and_Prompting_Techniques.ipynb
 ├── ...                      (bab berikutnya)
 ├── requirements.txt
 └── README.md
