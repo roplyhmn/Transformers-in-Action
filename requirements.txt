@@ -1,0 +1,7 @@
+torch>=2.0
+numpy
+matplotlib
+transformers>=4.40
+sentencepiece
+sacremoses
+jupyter
