@@ -28,8 +28,8 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 | 6 | [Multimodal Models](06.Multimodal_Models.ipynb) | Vision Transformer, CLIP (contrastive), pencarian gambar dengan teks, video ruang–waktu, log-mel spectrogram & audio transformer | ✅ |
 | 7 | [Efficient and Specialized Small Language Models](07.Efficient_and_Specialized_Small_Language_Models.ipynb) | Memori & latensi model, klasifikasi sentimen (negasi & "tapi"), bag-of-words vs transformer, transfer learning, zero/few-shot SLM | ✅ |
 | 8 | [Training and Evaluating LLMs](08.Training_and_Evaluating_Large_Language_Models.ipynb) | Warmup + cosine, gradient accumulation, random search & experiment tracking, perplexity & overfitting, LoRA dan QLoRA dari nol, PEFT | ✅ |
-| 9 | Optimizing and Scaling LLMs | Pruning, distillation, sharding, quantization, FlashAttention, RoPE | ⏳ |
-| 10 | Ethical and Responsible LLMs | Bias, interpretability (Captum, LIME), safeguarding dari jailbreak | ⏳ |
+| 9 | [Optimizing and Scaling LLMs](09.Optimizing_and_Scaling_Large_Language_Models.ipynb) | Pruning, distillation, kuantisasi & outlier, KV cache, FlashAttention (tiling), RoPE & position interpolation, tensor/data parallel | ✅ |
+| 10 | [Ethical and Responsible LLMs](10.Ethical_and_Responsible_Large_Language_Models.ipynb) | Bias & amplifikasi, counterfactual data augmentation, gradient × input / occlusion / LIME, guardrail, redaksi PII, prompt injection | ✅ |
 
 ---
 
@@ -57,15 +57,15 @@ Setiap bab dibuat dalam satu notebook Jupyter yang berisi tiga hal:
 
 **Bab 8 — Training and Evaluating LLMs.** Sisi teknik melatih LLM: learning rate schedule, gradient accumulation, random search dengan pencatatan eksperimen, perplexity dan overfitting. LoRA dan QLoRA (kuantisasi 4-bit per blok) ditulis dari nol dan dibandingkan dengan full fine-tuning dari sisi adaptasi, jumlah parameter, dan forgetting, lalu dicoba dengan library `peft` pada Qwen2.5-0.5B di Colab.
 
-**Bab 9 — Optimizing and Scaling LLMs.** Teknik membuat model lebih kecil dan cepat (pruning, distillation, quantization) serta teknik scaling seperti sharding dan perpanjangan konteks.
+**Bab 9 — Optimizing and Scaling LLMs.** Teknik membuat model lebih kecil dan cepat serta menjalankan model besar. Notebook ini menguji magnitude pruning (dan pemulihannya dengan fine-tuning), knowledge distillation ke student 26 kali lebih kecil, kuantisasi int8/int4 dengan berbagai granularitas termasuk efek outlier, KV cache, attention per blok dengan softmax online (ide FlashAttention), RoPE dan position interpolation, serta simulasi tensor dan data parallelism.
 
-**Bab 10 — Ethical and Responsible LLMs.** Bias, interpretabilitas model, dan cara mengamankan LLM dari penyalahgunaan.
+**Bab 10 — Ethical and Responsible LLMs.** Bias, interpretabilitas, dan keamanan. Notebook ini memperlihatkan model yang menyerap bias profesi dari data timpang dan bagaimana greedy decoding memperkuatnya, mitigasinya dengan counterfactual data augmentation, tiga metode atribusi (gradient × input, occlusion, LIME) yang ditulis dari nol, guardrail input yang bisa diakali vs dinormalisasi, redaksi data pribadi, dan pertahanan berlapis terhadap prompt injection pada sistem RAG.
 
 ---
 
 ## Cara Menjalankan
 
-**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook Bab 1–8 cukup dijalankan di CPU (sel `peft` di Bab 8 otomatis memakai QLoRA 4-bit kalau ada GPU). Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
+**Google Colab (paling gampang):** klik tombol *Open in Colab* di bagian atas setiap notebook. Semua notebook bisa dijalankan di CPU. Untuk Bab 8 (training LoRA pada Qwen) disarankan memakai GPU T4 gratis dari Colab (**Runtime → Ubah jenis runtime**), dan sel `peft`-nya otomatis memakai QLoRA 4-bit kalau ada GPU. Bagian yang memakai LLM (Qwen2.5-0.5B) akan lebih cepat dengan GPU, tapi tetap bisa jalan di CPU.
 
 **Lokal:**
 
@@ -90,7 +90,8 @@ Transformers-in-Action/
 ├── 06.Multimodal_Models.ipynb
 ├── 07.Efficient_and_Specialized_Small_Language_Models.ipynb
 ├── 08.Training_and_Evaluating_Large_Language_Models.ipynb
-├── ...                      (bab berikutnya)
+├── 09.Optimizing_and_Scaling_Large_Language_Models.ipynb
+├── 10.Ethical_and_Responsible_Large_Language_Models.ipynb
 ├── requirements.txt
 └── README.md
 ```
